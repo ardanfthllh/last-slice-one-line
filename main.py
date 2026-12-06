@@ -50,6 +50,13 @@ def build_line() -> str:
             "entry is %d characters, over the %d-character cap"
             % (len(line), MAX_CHARS)
         )
+    # The joke's shape: a setup that ends in a sigh, an em-dash pivot,
+    # then the punchline spoken by the slice itself. Guard that shape so
+    # a future edit cannot silently drop the punchline or the pivot.
+    if " — " not in line:
+        raise ValueError("entry lost its em-dash pivot before the punchline")
+    if not line.endswith(PUNCHLINE):
+        raise ValueError("entry must end with the slice's punchline")
     return line
 
 
